@@ -2,9 +2,10 @@ class User:
     nextId = 1
     allUsers = []
 
-    def __init__(self, username, email):
+    def __init__(self, username, email, active = False):
         self.username = username
         self.email = email
+        self.active = active
         self._id = User(self.nextId)
         User.nextId += 1
         User.allUsers.append(User(username, email))
@@ -22,6 +23,13 @@ class User:
     @email.setter
     def email(self, value):
         self._email = value
+
+    @property
+    def active(self):
+        return self._active
+    @active.setter
+    def active(self, value):
+        self._active = value
 
     def __str__(self):
         return f'USER({self.username}-{self.email})'
