@@ -5,4 +5,6 @@ class UserRepository:
         user = User(username, email)
         return user
     
+    def get_all(self):
+        return User.allUsers
     
