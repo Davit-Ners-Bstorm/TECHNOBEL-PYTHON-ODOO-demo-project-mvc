@@ -6,6 +6,7 @@ class Course:
         self._id = Course.nextId
         self.name = name
         self.max_slots = max_slots
+        self.reservations = []
         Course.nextId += 1
         Course.allCourses.append(Course(name, max_slots))
 
