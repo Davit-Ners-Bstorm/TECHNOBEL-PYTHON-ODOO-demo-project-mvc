@@ -1,0 +1,30 @@
+class User:
+    nextId = 1
+    allUsers = []
+
+    def __init__(self, username, email):
+        self.username = username
+        self.email = email
+        self._id = User(self.nextId)
+        User.nextId += 1
+        User.allUsers.append(User(username, email))
+        
+    @property
+    def username(self):
+        return self._username
+    @username.setter
+    def username(self, value):
+        self._username = value
+    
+    @property
+    def email(self):
+        return self._email
+    @email.setter
+    def email(self, value):
+        self._email = value
+
+    def __str__(self):
+        return f'USER({self.username}-{self.email})'
+    
+    def __repr__(self):
+        return f'USER({self.username}-{self.email})'
