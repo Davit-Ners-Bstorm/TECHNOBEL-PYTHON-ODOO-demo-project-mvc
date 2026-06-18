@@ -13,3 +13,7 @@ class CourseRepository:
             if c.name == name:
                 return c
         return None
+    
+    def add_user_to_course(self, user, course):
+        course.reservations.append(user)
+        return course.reservations
