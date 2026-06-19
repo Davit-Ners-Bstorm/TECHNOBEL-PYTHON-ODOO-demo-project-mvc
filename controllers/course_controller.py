@@ -5,6 +5,14 @@ if TYPE_CHECKING:
 class CourseController:
     def __init__(self, course_service: "CourseService"):
         self.course_service = course_service
+
+    def list_courses(self):
+        courses = self.course_service.get_all_courses()
+
+        print("STATUS(200) - Liste des cours")
+        for course in courses:
+            reserved_slots = len(course.reservations)
+            print(f"- {course.name} ({reserved_slots}/{course.max_slots} reservations)")
     
     def reserve_course(self, user, course_name):
         try:
