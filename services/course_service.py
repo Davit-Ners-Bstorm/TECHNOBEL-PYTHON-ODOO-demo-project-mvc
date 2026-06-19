@@ -7,6 +7,9 @@ if TYPE_CHECKING:
 class CourseService:
     def __init__(self, course_repository: "CourseRepository"):
         self.course_repository = course_repository
+
+    def get_all_courses(self):
+        return self.course_repository.get_all()
     
     def reserve_course(self, user: "User", course_name):
         course: "Course" = self.course_repository.get_by_name(course_name)
