@@ -6,9 +6,9 @@ class User:
         self.username = username
         self.email = email
         self.active = active
-        self._id = User(self.nextId)
+        self._id = User.nextId
         User.nextId += 1
-        User.allUsers.append(User(username, email))
+        User.allUsers.append(self)
         
     @property
     def username(self):

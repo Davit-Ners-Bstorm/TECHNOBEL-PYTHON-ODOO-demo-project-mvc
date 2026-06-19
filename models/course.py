@@ -8,7 +8,7 @@ class Course:
         self.max_slots = max_slots
         self.reservations = []
         Course.nextId += 1
-        Course.allCourses.append(Course(name, max_slots))
+        Course.allCourses.append(self)
 
     @property
     def name(self):
