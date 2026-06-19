@@ -11,6 +11,10 @@ class Course:
         Course.allCourses.append(self)
 
     @property
+    def id(self):
+        return self._id
+
+    @property
     def name(self):
         return self._name
     @name.setter

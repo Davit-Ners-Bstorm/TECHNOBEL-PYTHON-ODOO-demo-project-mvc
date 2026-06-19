@@ -7,6 +7,12 @@ class CourseRepository:
     
     def get_all(self):
         return Course.allCourses
+
+    def get_by_id(self, course_id):
+        for course in Course.allCourses:
+            if course.id == course_id:
+                return course
+        return None
     
     def get_by_name(self, name):
         for c in Course.allCourses:

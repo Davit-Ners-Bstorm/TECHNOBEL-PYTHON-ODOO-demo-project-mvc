@@ -7,4 +7,10 @@ class UserRepository:
     
     def get_all(self):
         return User.allUsers
+
+    def get_by_id(self, user_id):
+        for user in User.allUsers:
+            if user.id == user_id:
+                return user
+        return None
     

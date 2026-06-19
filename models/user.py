@@ -9,6 +9,10 @@ class User:
         self._id = User.nextId
         User.nextId += 1
         User.allUsers.append(self)
+
+    @property
+    def id(self):
+        return self._id
         
     @property
     def username(self):

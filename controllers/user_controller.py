@@ -12,6 +12,6 @@ class UserController:
         users = self.user_service.get_all_users()
 
         print("STATUS(200) - Liste des utilisateurs")
-        for index, user in enumerate(users, start=1):
+        for user in users:
             status = "actif" if user.active else "inactif"
-            print(f"{index}. {user.username} - {user.email} ({status})")
+            print(f"{user.id}. {user.username} - {user.email} ({status})")
