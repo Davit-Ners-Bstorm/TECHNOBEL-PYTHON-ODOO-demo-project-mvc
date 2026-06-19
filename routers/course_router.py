@@ -6,6 +6,6 @@ class CourseRouter:
         print("GET COURSES")
         self.course_controller.list_courses()
     
-    def post_reservation(self, user, course_name):
+    def post_reservation(self, request_body):
         print('POST RESERVATION')
-        self.course_controller.reserve_course(user, course_name)
+        self.course_controller.reserve_course(request_body)

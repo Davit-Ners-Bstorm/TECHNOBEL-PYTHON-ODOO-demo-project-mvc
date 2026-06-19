@@ -12,7 +12,7 @@ def build_app():
     course_repository = CourseRepository()
     user_repository = UserRepository()
 
-    course_service = CourseService(course_repository)
+    course_service = CourseService(course_repository, user_repository)
     user_service = UserService(user_repository)
 
     course_controller = CourseController(course_service)
@@ -29,11 +29,9 @@ def seed_data(course_repository, user_repository):
     course_repository.create("Odoo", 1)
     course_repository.create("JavaScript", 3)
 
-    return {
-        "1": user_repository.create_user("Alice", "alice@example.com", active=True),
-        "2": user_repository.create_user("Bob", "bob@example.com", active=True),
-        "3": user_repository.create_user("Charlie", "charlie@example.com", active=False),
-    }
+    user_repository.create_user("Alice", "alice@example.com", active=True)
+    user_repository.create_user("Bob", "bob@example.com", active=True)
+    user_repository.create_user("Charlie", "charlie@example.com", active=False)
 
 
 def show_menu():
@@ -44,17 +42,17 @@ def show_menu():
     print("0. Quitter")
 
 
-def ask_user(users, user_router):
+def ask_user_id(user_router):
     user_router.get_users()
-    user_id = input("Choisir un utilisateur: ")
-    return users.get(user_id)
+    return input("user_id: ")
 
 
-def ask_course_name():
-    return input("Nom du cours: ")
+def ask_course_id(course_router):
+    course_router.get_courses()
+    return input("course_id: ")
 
 
-def run_console(course_router, user_router, users):
+def run_console(course_router, user_router):
     while True:
         show_menu()
         choice = input("Choix: ")
@@ -62,13 +60,11 @@ def run_console(course_router, user_router, users):
         if choice == "1":
             course_router.get_courses()
         elif choice == "2":
-            user = ask_user(users, user_router)
-            if user is None:
-                print("STATUS(400) - Utilisateur invalide")
-                continue
-
-            course_name = ask_course_name()
-            course_router.post_reservation(user, course_name)
+            request_body = {
+                "user_id": ask_user_id(user_router),
+                "course_id": ask_course_id(course_router),
+            }
+            course_router.post_reservation(request_body)
         elif choice == "3":
             user_router.get_users()
         elif choice == "0":
@@ -80,8 +76,8 @@ def run_console(course_router, user_router, users):
 
 def main():
     course_repository, user_repository, course_router, user_router = build_app()
-    users = seed_data(course_repository, user_repository)
-    run_console(course_router, user_router, users)
+    seed_data(course_repository, user_repository)
+    run_console(course_router, user_router)
 
 
 if __name__ == "__main__":
